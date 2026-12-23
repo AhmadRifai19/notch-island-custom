@@ -770,10 +770,10 @@ const NotchIsland = GObject.registerClass({
         notesHeader.add_child(this._clearNotesButton);
         this._notesCard.add_child(notesHeader);
         // Notes list placeholder
-        this._notesBox = new St.BoxLayout({style_class: 'notch-notes-list', vertical: true, y_expand: true, x_expand: true});
+        this._notesBox = new St.BoxLayout({style_class: 'notch-notes-list', vertical: true, x_expand: true});
         this._notesCard.add_child(this._notesBox);
         // Input row: note draft + placeholder text + Add button
-        const notesInputRow = new St.BoxLayout({style_class: 'notch-notes-input-row', y_align: Clutter.ActorAlign.CENTER, y_expand: true});
+        const notesInputRow = new St.BoxLayout({style_class: 'notch-notes-input-row', y_align: Clutter.ActorAlign.CENTER, x_expand: true});
         this._noteInputPlaceholder = new St.Label({
             style_class: 'notch-note-input-placeholder',
             text: 'Tap • type • Enter',
@@ -802,14 +802,16 @@ const NotchIsland = GObject.registerClass({
         });
         this._noteInput.connect('key-press-event', (_actor, event) => {
             const symbol = event.get_key_symbol();
-            if (symbol === Clutter.KEY_BackSpace) {
+            // Backspace keyval = 65288 (XK_BackSpace)
+            if (symbol === 65288) {
                 if (this._noteDraftText.length > 0) {
                     this._noteDraftText = this._noteDraftText.slice(0, -1);
                     this._updateNoteInputDisplay();
                 }
                 return Clutter.EVENT_STOP;
             }
-            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
+            // Return / Numpad Enter keyvals
+            if (symbol === 65293 || symbol === 65421) {
                 this._commitNoteDraft();
                 return Clutter.EVENT_STOP;
             }
