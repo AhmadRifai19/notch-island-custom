@@ -14,7 +14,6 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {ClipboardHistory} from './clipboard.js';
-import {NotificationCentre} from './notificationCentre.js';
 import {ControlCentre} from './controlCentre.js';
 import {AccentStyle, CustomiseView} from './customise.js';
 import {BatteryWatch, BluetoothWatch} from './devices.js';
@@ -1429,11 +1428,6 @@ export default class NotchIslandExtension extends Extension {
                 this._syncBanners();
         }, this);
 
-        this._notificationCentre = new NotificationCentre(notification => this._notch.notificationRowOf(notification),
-            `${this.path}/icons/notifications-symbolic.svg`);
-        this._notificationCentre.connectObject('clear-notifications', () => this._feed.clearAll(), this);
-        this._notificationCentre.setNotifications(this._feed.notifications);
-        this._notch.addHeaderMenu(this._notificationCentre);
         this._notch.addViewButtons(`${this.path}/icons/shelf-symbolic.svg`);
         this._clipboardHistory = new ClipboardHistory();
         this._notch.addHeaderMenu(this._clipboardHistory);
@@ -1540,8 +1534,6 @@ export default class NotchIslandExtension extends Extension {
         this._settings.disconnectObject(this);
         this._clipboardHistory.destroy();
         this._clipboardHistory = null;
-        this._notificationCentre.destroy();
-        this._notificationCentre = null;
         this._dateMenu.menu.disconnectObject(this);
         Main.messageTray.bannerBlocked = false;
         for (const timeoutId of this._transientTimeoutIds)
@@ -1571,7 +1563,6 @@ export default class NotchIslandExtension extends Extension {
 
     _syncNotifications() {
         this._notch.setNotifications(this._feed.notifications, this._feed.unreadCount);
-        this._notificationCentre?.setNotifications(this._feed.notifications);
     }
 
     _onStatusChanged({available, sessions, usage}) {
