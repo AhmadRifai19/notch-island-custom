@@ -736,8 +736,6 @@ const NotchIsland = GObject.registerClass({
         const statsCard = new St.BoxLayout({style_class: 'notch-stats-card', vertical: true, x_expand: true});
         const statsHeader = new St.BoxLayout({style_class: 'notch-stats-header', x_expand: true});
         statsHeader.add_child(new St.Label({style_class: 'notch-section-title notch-stats-title', text: 'SYSTEM STATS', x_expand: true, y_align: Clutter.ActorAlign.CENTER}));
-        const statsHint = new St.Label({style_class: 'notch-stats-hint', text: 'live', y_align: Clutter.ActorAlign.CENTER});
-        statsHeader.add_child(statsHint);
         statsCard.add_child(statsHeader);
 
         this._cpuBar = this._buildBarRow(statsCard, 'CPU');
