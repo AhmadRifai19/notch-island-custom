@@ -766,7 +766,7 @@ const NotchIsland = GObject.registerClass({
             label: 'Clear',
             y_align: Clutter.ActorAlign.CENTER,
         });
-        this._clearNotesButton.connect('clicked', () => this._noteStore.clear(), this);
+        this._clearNotesButton.connect('clicked', () => this._noteStore.clear());
         notesHeader.add_child(this._clearNotesButton);
         this._notesCard.add_child(notesHeader);
         // Notes list placeholder
@@ -828,7 +828,7 @@ const NotchIsland = GObject.registerClass({
             label: 'Add',
             y_align: Clutter.ActorAlign.CENTER,
         });
-        addNoteButton.connect('clicked', () => this._commitNoteDraft(), this);
+        addNoteButton.connect('clicked', () => this._commitNoteDraft());
         notesInputRow.add_child(addNoteButton);
         this._notesCard.add_child(notesInputRow);
         side.add_child(this._notesCard);
@@ -1025,7 +1025,7 @@ const NotchIsland = GObject.registerClass({
                 label: '×',
                 y_align: Clutter.ActorAlign.CENTER,
             });
-            deleteBtn.connect('clicked', () => this._noteStore.remove(i), this);
+            deleteBtn.connect('clicked', () => this._noteStore.remove(i));
             row.add_child(timeLabel);
             row.add_child(textLabel);
             row.add_child(deleteBtn);
