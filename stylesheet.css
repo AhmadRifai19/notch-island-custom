@@ -1,0 +1,1461 @@
+/* No shadow: the notch clips to its rectangle, so a shadow only showed as dark patches in the rounded corners. */
+.notch-island {
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 0 0 14px 14px;
+}
+
+.notch-island.notch-open {
+    border-radius: 0 0 26px 26px;
+}
+
+.notch-compact {
+    spacing: 12px;
+}
+
+.notch-time {
+    font-weight: bold;
+    font-size: 10.5pt;
+}
+
+/* Lyrics di notch kecil: tampil di samping jam */
+.notch-compact-lyric {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 9pt;
+    font-weight: 500;
+    /* Tanpa italic */
+}
+
+.notch-island.notch-light .notch-compact-lyric {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.notch-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.notch-alert {
+    spacing: 12px;
+    padding: 4px 18px 6px 18px;
+}
+
+.notch-alert-icon {
+    icon-size: 22px;
+}
+
+.notch-alert-title {
+    font-weight: bold;
+    font-size: 10.5pt;
+}
+
+.notch-alert-detail {
+    color: #a1a1a6;
+    font-size: 9pt;
+}
+
+.notch-alert-title,
+.notch-alert-detail {
+    max-width: 330px;
+}
+
+.notch-badge {
+    min-width: 10px;
+    padding: 1px 6px;
+    border-radius: 9px;
+    background-color: #ff453a;
+    color: #ffffff;
+    font-size: 8.5pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+.notch-expanded {
+    padding: 8px 20px 18px 20px;
+    spacing: 8px;
+}
+
+.notch-header {
+    spacing: 12px;
+}
+
+.notch-big-time {
+    font-size: 22pt;
+    font-weight: 800;
+}
+
+.notch-date {
+    color: #a1a1a6;
+    font-size: 10.5pt;
+}
+
+.notch-button {
+    padding: 7px;
+    border-radius: 99px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+}
+
+.notch-button:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-body {
+    spacing: 22px;
+}
+
+.notch-island .calendar {
+    background-color: #000000;
+    border: none;
+    border-radius: 18px;
+    margin: 0;
+    padding: 8px;
+}
+
+.notch-island .notch-body .calendar .calendar-month-label,
+.notch-island .notch-body .calendar .pager-button,
+.notch-island .notch-body .calendar .calendar-day,
+.notch-island .notch-body .calendar .calendar-day:focus,
+.notch-island .notch-body .calendar .calendar-day:selected {
+    background-color: #2c2c2e;
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+.notch-island .notch-body .calendar .calendar-month-label:hover,
+.notch-island .notch-body .calendar .pager-button:hover,
+.notch-island .notch-body .calendar .calendar-day:hover,
+.notch-island .notch-body .calendar .calendar-day:focus:hover {
+    background-color: #48484a;
+}
+
+.notch-island .notch-body .calendar .calendar-day-heading {
+    background-color: transparent;
+    color: #8e8e93;
+    box-shadow: none;
+}
+
+.notch-island .notch-body .calendar .calendar-day.calendar-other-month {
+    color: #8e8e93;
+}
+
+.notch-island .notch-body .calendar .calendar-day.calendar-today,
+.notch-island .notch-body .calendar .calendar-day.calendar-today:hover,
+.notch-island .notch-body .calendar .calendar-day.calendar-today:focus,
+.notch-island .notch-body .calendar .calendar-day.calendar-today:selected {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .calendar {
+    background-color: transparent;
+}
+
+.notch-island.notch-light .notch-body .calendar .calendar-month-label,
+.notch-island.notch-light .notch-body .calendar .pager-button,
+.notch-island.notch-light .notch-body .calendar .calendar-day,
+.notch-island.notch-light .notch-body .calendar .calendar-day:focus,
+.notch-island.notch-light .notch-body .calendar .calendar-day:selected {
+    background-color: #e5e5ea;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-body .calendar .calendar-month-label:hover,
+.notch-island.notch-light .notch-body .calendar .pager-button:hover,
+.notch-island.notch-light .notch-body .calendar .calendar-day:hover,
+.notch-island.notch-light .notch-body .calendar .calendar-day:focus:hover {
+    background-color: #c7c7cc;
+}
+
+.notch-island.notch-light .notch-body .calendar .calendar-day-heading,
+.notch-island.notch-light .notch-body .calendar .calendar-day.calendar-other-month {
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-body .calendar .calendar-day.calendar-today,
+.notch-island.notch-light .notch-body .calendar .calendar-day.calendar-today:hover,
+.notch-island.notch-light .notch-body .calendar .calendar-day.calendar-today:focus,
+.notch-island.notch-light .notch-body .calendar .calendar-day.calendar-today:selected {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-side {
+    spacing: 7px;
+    min-width: 280px;
+}
+
+.notch-section-title {
+    color: #8e8e93;
+    font-size: 8pt;
+    font-weight: bold;
+    padding-top: 4px;
+}
+
+.notch-separator {
+    height: 1px;
+    margin: 8px 0 4px 0;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.notch-sessions,
+.notch-usage {
+    spacing: 5px;
+}
+
+.notch-usage-limit {
+    spacing: 1px;
+}
+
+.notch-reset {
+    color: #8e8e93;
+    font-size: 8.5pt;
+}
+
+.notch-row {
+    spacing: 9px;
+}
+
+.notch-session-name {
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.notch-session-status,
+.notch-empty,
+.notch-network {
+    color: #a1a1a6;
+    font-size: 9pt;
+}
+
+.notch-stat-name {
+    min-width: 56px;
+    color: #a1a1a6;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.notch-stat-value {
+    min-width: 34px;
+    font-size: 9pt;
+    text-align: right;
+}
+
+.notch-bar-track {
+    height: 6px;
+    border-radius: 3px;
+    background-color: #2c2c2e;
+}
+
+.notch-bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    background-color: #0a84ff;
+}
+
+/* Stats card: rapi, track tidak overflow */
+.notch-stats-card {
+    spacing: 10px;
+    padding: 12px 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notch-stats-header {
+    spacing: 8px;
+}
+
+.notch-stats-title {
+    color: #ffffff;
+    font-size: 9pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding-top: 0;
+}
+
+.notch-stats-hint {
+    color: #8e8e93;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.notch-network-card {
+    color: #a1a1a6;
+    font-size: 9pt;
+    margin-top: 4px;
+}
+
+.notch-notif-title-wrap {
+    spacing: 4px;
+}
+
+.notch-notif-title-icon {
+    color: #a1a1a6;
+}
+
+.notch-notif-title {
+    color: #ffffff;
+    font-size: 9pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.notch-island.notch-light .notch-stats-card {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Lirik: lebih halus, rata kiri, italic */
+.notch-media-lyric {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 9pt;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.notch-notifications-header {
+    padding-top: 4px;
+}
+
+.notch-text-button {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+    font-size: 8.5pt;
+}
+
+.notch-text-button:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-notifications {
+    spacing: 4px;
+}
+
+.notch-notification {
+    spacing: 6px;
+}
+
+.notch-notification-open {
+    padding: 6px 8px;
+    border-radius: 12px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+}
+
+.notch-notification-open:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-notification-content {
+    spacing: 10px;
+}
+
+.notch-notification-icon {
+    icon-size: 24px;
+}
+
+.notch-notification-title-line {
+    spacing: 8px;
+}
+
+.notch-notification-title {
+    font-weight: bold;
+    font-size: 9.5pt;
+}
+
+.notch-notification-meta,
+.notch-notification-body {
+    color: #a1a1a6;
+    font-size: 8.5pt;
+}
+
+.notch-dismiss {
+    padding: 6px;
+    border-radius: 99px;
+    color: #a1a1a6;
+}
+
+.notch-dismiss:hover {
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+/* Panel-style buttons size from their child, so the padding sits on the icon. */
+.notch-cc-button-icon {
+    padding: 7px;
+}
+
+.notch-cc-button {
+    border-radius: 99px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+}
+
+.notch-cc-button:hover,
+.notch-cc-button:active {
+    background-color: #2c2c2e;
+}
+
+.notch-cc-menu .popup-menu-content {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #2c2c2e;
+    border-radius: 22px;
+    padding: 12px;
+}
+
+.notch-cc {
+    width: 360px;
+    spacing: 8px;
+}
+
+.notch-cc-row,
+.notch-cc-column {
+    spacing: 8px;
+}
+
+.notch-cc-tile,
+.notch-cc-toggle,
+.notch-cc-section,
+.notch-cc-actions {
+    border-radius: 16px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+}
+
+.notch-cc-tile,
+.notch-cc-toggle {
+    padding: 6px 12px;
+}
+
+.notch-cc-tile:hover,
+.notch-cc-toggle:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-cc-tile-content {
+    spacing: 10px;
+}
+
+.notch-cc-tile-icon {
+    icon-size: 16px;
+    padding: 7px;
+    border-radius: 99px;
+    background-color: #3a3a3c;
+}
+
+.notch-cc-tile:checked .notch-cc-tile-icon,
+.notch-cc-toggle:checked .notch-cc-tile-icon {
+    background-color: #0a84ff;
+}
+
+.notch-cc-tile-title {
+    font-weight: bold;
+    font-size: 9.5pt;
+}
+
+.notch-cc-tile-subtitle {
+    color: #a1a1a6;
+    font-size: 8.5pt;
+}
+
+.notch-cc-section {
+    padding: 10px 12px;
+    spacing: 6px;
+}
+
+.notch-cc-section-title {
+    color: #8e8e93;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+.notch-cc-slider-row {
+    spacing: 6px;
+}
+
+.notch-cc-slider-icon {
+    icon-size: 16px;
+    padding: 7px;
+}
+
+.notch-cc-round {
+    padding: 7px;
+    border-radius: 99px;
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+.notch-cc-round:hover {
+    background-color: #3a3a3c;
+}
+
+.notch-cc-actions {
+    padding: 8px 12px;
+    spacing: 8px;
+}
+
+.notch-clip {
+    width: 360px;
+    spacing: 8px;
+}
+
+.notch-clip-tabs {
+    spacing: 6px;
+}
+
+.notch-clip-tab {
+    padding: 6px 0;
+    border-radius: 99px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.notch-clip-tab:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-clip-tab:checked {
+    background-color: #0a84ff;
+}
+
+.notch-clip-scroll {
+    max-height: 340px;
+}
+
+.notch-clip-scroll StScrollBar {
+    min-width: 3px;
+}
+
+.notch-clip-scroll StScrollBar StButton#vhandle {
+    border: 0;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notch-clip-scroll StScrollBar StButton#vhandle:hover,
+.notch-clip-scroll StScrollBar StButton#vhandle:active {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.notch-clip-list {
+    spacing: 6px;
+}
+
+.notch-clip-row {
+    spacing: 4px;
+    padding: 4px 6px 4px 4px;
+    border-radius: 14px;
+    background-color: #1c1c1e;
+}
+
+.notch-clip-copy {
+    padding: 6px 8px;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.notch-clip-copy:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-clip-preview {
+    spacing: 10px;
+}
+
+.notch-clip-text {
+    font-size: 9.5pt;
+}
+
+.notch-clip-thumbnail {
+    width: 64px;
+    height: 44px;
+}
+
+.notch-clip-action {
+    padding: 6px;
+    border-radius: 99px;
+    color: #a1a1a6;
+}
+
+.notch-clip-action:hover {
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+.notch-clip-action:checked {
+    color: #0a84ff;
+}
+
+.notch-clip-empty {
+    padding: 18px 0;
+    color: #a1a1a6;
+    font-size: 9pt;
+    text-align: center;
+}
+
+.notch-bell {
+    width: 360px;
+    spacing: 8px;
+}
+
+.notch-bell-header {
+    padding: 0 2px;
+}
+
+.notch-bell-scroll {
+    max-height: 420px;
+}
+
+.notch-overview {
+    spacing: 8px;
+}
+
+.notch-cc-button:checked {
+    background-color: #0a84ff;
+}
+
+.notch-media {
+    spacing: 8px;
+    padding-top: 4px;
+}
+
+.notch-media-track {
+    spacing: 12px;
+}
+
+.notch-media-progress-row {
+    spacing: 8px;
+}
+
+.notch-media-cover-button {
+    border-radius: 16px;
+}
+
+.notch-media-cover {
+    width: 56px;
+    height: 56px;
+}
+
+.notch-media-cover-icon {
+    icon-size: 24px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.notch-media-badge {
+    icon-size: 11px;
+    padding: 3px;
+    border-radius: 7px;
+    border: 2px solid #000000;
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+.notch-media-texts {
+    spacing: 1px;
+}
+
+.notch-media-title {
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.notch-media-artist {
+    color: #c7c7cc;
+    font-size: 10pt;
+}
+
+.notch-media-controls {
+    spacing: 14px;
+}
+
+.notch-media-control {
+    padding: 6px;
+    border-radius: 99px;
+    color: #ffffff;
+}
+
+.notch-media-control:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.notch-media-control:insensitive {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.notch-media-control.notch-media-mode {
+    padding: 8px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.notch-media-control.notch-media-mode:checked {
+    color: #0a84ff;
+}
+
+.notch-media-control.notch-media-lyrics-button {
+    color: #ffffff;
+}
+
+.notch-media-control.notch-media-lyrics-button:insensitive {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.notch-media-control.notch-media-lyrics-button:checked {
+    color: #0a84ff;
+}
+
+.notch-media-edge {
+    spacing: 2px;
+}
+
+.notch-media-lyric {
+    color: #ffffff;
+    font-size: 10.5pt;
+    font-weight: bold;
+}
+
+.notch-media-progress {
+    height: 12px;
+}
+
+.notch-media-time {
+    color: #c7c7cc;
+    font-size: 9.5pt;
+    font-feature-settings: "tnum";
+}
+
+.notch-media-remaining {
+    text-align: right;
+}
+
+.notch-media-bottom {
+    spacing: 12px;
+}
+
+.notch-media-volume-box {
+    spacing: 8px;
+    color: #ffffff;
+}
+
+.notch-media-volume {
+    width: 110px;
+    height: 14px;
+    -barlevel-height: 3px;
+    -barlevel-border-width: 0;
+    -barlevel-background-color: rgba(255, 255, 255, 0.25);
+    -barlevel-active-background-color: #ffffff;
+    -slider-handle-radius: 0;
+    -slider-handle-border-width: 0;
+}
+
+.notch-home-button {
+    color: #ffffff;
+}
+
+.notch-home-button:hover {
+    color: #a1a1a6;
+}
+
+.notch-cc-modes {
+    spacing: 6px;
+}
+
+.notch-cc-mode {
+    padding: 8px 4px;
+    border-radius: 12px;
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+.notch-cc-mode:hover {
+    background-color: #3a3a3c;
+}
+
+.notch-cc-mode:checked {
+    background-color: #0a84ff;
+}
+
+.notch-cc-mode-content {
+    spacing: 4px;
+}
+
+.notch-cc-mode-label {
+    font-size: 8.5pt;
+    font-weight: bold;
+}
+
+.notch-cc-power-content {
+    spacing: 2px;
+}
+
+.notch-cc-round:checked {
+    background-color: #0a84ff;
+}
+
+.notch-cc-power-menu {
+    min-width: 190px;
+    padding: 6px;
+    spacing: 2px;
+    border: 1px solid #2c2c2e;
+    border-radius: 16px;
+    background-color: #000000;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.notch-cc-power-item {
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 9.5pt;
+}
+
+.notch-cc-power-item:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-cc-power-item-content {
+    spacing: 10px;
+}
+
+.notch-island.notch-light {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-date,
+.notch-island.notch-light .notch-stat-name,
+.notch-island.notch-light .notch-session-status,
+.notch-island.notch-light .notch-empty,
+.notch-island.notch-light .notch-network,
+.notch-island.notch-light .notch-reset,
+.notch-island.notch-light .notch-section-title,
+.notch-island.notch-light .notch-notification-meta,
+.notch-island.notch-light .notch-notification-body,
+.notch-island.notch-light .notch-dismiss {
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-home-button {
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-separator {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+.notch-island.notch-light .notch-bar-track {
+    background-color: #e5e5ea;
+}
+
+.notch-island.notch-light .notch-cc-button,
+.notch-island.notch-light .notch-text-button {
+    background-color: #e5e5ea;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-cc-button:hover,
+.notch-island.notch-light .notch-cc-button:active,
+.notch-island.notch-light .notch-text-button:hover,
+.notch-island.notch-light .notch-dismiss:hover {
+    background-color: #d1d1d6;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-notification-open {
+    background-color: #f2f2f7;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-notification-open:hover {
+    background-color: #e5e5ea;
+}
+
+.notch-particle {
+    border-radius: 99px;
+    background-color: #ffffff;
+}
+
+.notch-equalizer {
+    spacing: 2px;
+}
+
+.notch-equalizer-bar {
+    border-radius: 2px;
+    background-color: #ffffff;
+}
+
+.notch-equalizer-pixel {
+    border-radius: 1px;
+}
+
+.notch-equalizer-dot {
+    border-radius: 99px;
+}
+
+.notch-equalizer-island {
+    border-radius: 99px;
+}
+
+.notch-pill-cover {
+    width: 24px;
+    height: 24px;
+}
+
+.notch-pill-cover-icon {
+    icon-size: 20px;
+}
+
+.notch-media-mute {
+    padding: 4px;
+    border-radius: 99px;
+    color: #ffffff;
+}
+
+.notch-media-mute:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notch-custom-swatches {
+    spacing: 8px;
+    padding: 2px 0;
+}
+
+.notch-custom-swatch {
+    width: 22px;
+    height: 22px;
+    color: #ffffff;
+    border-radius: 99px;
+    border: 2px solid transparent;
+}
+
+.notch-custom-swatch:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.notch-custom-swatch:checked {
+    border-color: #ffffff;
+}
+
+.notch-custom-caption {
+    color: #a1a1a6;
+    font-size: 8.5pt;
+    padding-top: 2px;
+}
+
+.notch-custom-choice {
+    padding: 6px 4px;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.notch-custom-switch-row {
+    padding: 6px 4px;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.notch-custom-switch-row:hover {
+    background-color: #2c2c2e;
+}
+
+.notch-custom-switch-content {
+    spacing: 10px;
+}
+
+.notch-custom-switch {
+    width: 40px;
+    height: 22px;
+    padding: 2px;
+    border-radius: 99px;
+    background-color: #3a3a3c;
+}
+
+.notch-custom-switch:checked {
+    background-color: #0a84ff;
+}
+
+.notch-custom-switch-knob {
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background-color: #ffffff;
+}
+
+.notch-custom {
+    spacing: 10px;
+    padding-top: 6px;
+}
+
+.notch-custom-page {
+    spacing: 10px;
+}
+
+.notch-custom-tabs {
+    spacing: 6px;
+}
+
+.notch-custom-tab {
+    padding: 5px 14px;
+    border-radius: 99px;
+    background-color: #1c1c1e;
+    color: #a1a1a6;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.notch-custom-tab:hover {
+    background-color: #2c2c2e;
+    color: #ffffff;
+}
+
+.notch-custom-tab:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-custom-glyph {
+    spacing: 2px;
+}
+
+.notch-custom-glyph-pixels {
+    spacing: 1px;
+}
+
+.notch-custom-glyph-mark {
+    border-radius: 1px;
+    background-color: #ffffff;
+}
+
+.notch-custom-glyph-dot {
+    border-radius: 99px;
+}
+
+.notch-custom-section-header {
+    spacing: 8px;
+    min-height: 22px;
+}
+
+.notch-custom-header-switch {
+    border-radius: 99px;
+}
+
+.notch-custom-theme-toggle {
+    padding: 2px;
+    spacing: 2px;
+    border-radius: 99px;
+    background-color: #2c2c2e;
+}
+
+.notch-custom-theme-option {
+    padding: 4px 9px;
+    border-radius: 99px;
+    color: #a1a1a6;
+}
+
+.notch-custom-theme-option:hover {
+    color: #ffffff;
+}
+
+.notch-custom-theme-option:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-custom-preview {
+    padding-right: 4px;
+}
+
+.notch-island .notch-cc-button.notch-custom-reset:armed {
+    background-color: #ff453a;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-cc-button:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-custom .notch-cc-section {
+    background-color: #f2f2f7;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-cc-mode {
+    background-color: #e5e5ea;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-cc-mode:hover {
+    background-color: #d1d1d6;
+}
+
+.notch-island.notch-light .notch-custom .notch-cc-mode:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-theme-toggle {
+    background-color: #e5e5ea;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-theme-option {
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-theme-option:hover {
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-theme-option:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-cc-button.notch-custom-reset:armed {
+    background-color: #ff453a;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-tab {
+    background-color: #e5e5ea;
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-tab:hover {
+    background-color: #d1d1d6;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-tab:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-glyph-mark,
+.notch-island.notch-light .notch-custom .notch-particle {
+    background-color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-cc-mode:checked .notch-custom-glyph-mark {
+    background-color: #ffffff;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-caption,
+.notch-island.notch-light .notch-custom .notch-cc-tile-subtitle {
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-switch-row {
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-switch-row:hover {
+    background-color: #e5e5ea;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-switch {
+    background-color: #d1d1d6;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-switch:checked {
+    background-color: #0a84ff;
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-swatch:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+.notch-island.notch-light .notch-custom .notch-custom-swatch:checked {
+    border-color: #000000;
+}
+
+.notch-island.notch-light .notch-custom .notch-equalizer-bar {
+    background-color: #000000;
+}
+
+.notch-activity {
+    spacing: 10px;
+    padding: 0 18px;
+}
+
+.notch-activity-icon {
+    icon-size: 16px;
+}
+
+.notch-activity-title {
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.notch-activity-value {
+    min-width: 34px;
+    font-size: 9.5pt;
+    font-weight: bold;
+    font-feature-settings: "tnum";
+    text-align: right;
+}
+
+.notch-live-chip {
+    spacing: 4px;
+}
+
+.notch-live-chip-label {
+    font-size: 9.5pt;
+    font-weight: bold;
+    font-feature-settings: "tnum";
+}
+
+.notch-devices {
+    spacing: 5px;
+}
+
+.notch-device-icon {
+    icon-size: 14px;
+    color: #a1a1a6;
+}
+
+.notch-device-name {
+    font-size: 9pt;
+}
+
+.notch-timer {
+    spacing: 8px;
+    padding-top: 6px;
+}
+
+.notch-timer-digits {
+    font-size: 34pt;
+    font-weight: 800;
+    font-feature-settings: "tnum";
+}
+
+.notch-timer-caption {
+    color: #a1a1a6;
+    font-size: 9pt;
+}
+
+.notch-timer-track {
+    height: 4px;
+    margin: 2px 0 4px 0;
+    border-radius: 2px;
+    background-color: #2c2c2e;
+}
+
+.notch-timer-fill {
+    height: 4px;
+    border-radius: 2px;
+    background-color: #0a84ff;
+}
+
+.notch-timer-controls {
+    spacing: 10px;
+    padding-top: 2px;
+}
+
+.notch-timer-start {
+    padding: 7px 22px;
+    border-radius: 99px;
+    background-color: #0a84ff;
+    color: #ffffff;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.notch-timer-start:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.notch-timer-start-content {
+    spacing: 6px;
+}
+
+.notch-timer-secondary {
+    padding: 6px 14px;
+    font-size: 9pt;
+}
+
+.notch-text-button:insensitive,
+.notch-timer .notch-cc-mode:insensitive,
+.notch-timer .notch-custom-tab:insensitive {
+    color: #636366;
+}
+
+.notch-timer .notch-cc-mode:checked:insensitive {
+    color: #ffffff;
+}
+
+.notch-shelf {
+    spacing: 8px;
+    padding-top: 6px;
+}
+
+.notch-shelf-header {
+    spacing: 6px;
+}
+
+.notch-shelf-scroll {
+    max-height: 230px;
+}
+
+.notch-shelf-list {
+    spacing: 6px;
+}
+
+.notch-shelf-detail {
+    color: #a1a1a6;
+    font-size: 8.5pt;
+}
+
+.notch-shelf-drop {
+    min-height: 96px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.notch-shelf-drop:drop {
+    border-color: #0a84ff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.notch-shelf-drop-icon {
+    icon-size: 28px;
+    color: #a1a1a6;
+}
+
+.notch-shelf-drop:drop .notch-shelf-drop-icon {
+    color: #0a84ff;
+}
+
+.notch-shelf-drop-label {
+    padding-top: 6px;
+    color: #a1a1a6;
+    font-size: 9.5pt;
+}
+
+.notch-clip-search {
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    background-color: #1c1c1e;
+    color: #ffffff;
+    font-size: 9.5pt;
+    caret-color: #ffffff;
+    selection-background-color: #0a84ff;
+    selected-color: #ffffff;
+}
+
+.notch-clip-search:focus {
+    border-color: #0a84ff;
+}
+
+.notch-clip-search .hint-text {
+    color: #8e8e93;
+}
+
+.notch-clip-search StIcon {
+    padding-right: 8px;
+    color: #a1a1a6;
+}
+
+.notch-media-players {
+    spacing: 6px;
+}
+
+.notch-media-player-tab {
+    padding: 5px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    opacity: 0.6;
+}
+
+.notch-media-player-tab:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.notch-media-player-tab:checked {
+    background-color: rgba(255, 255, 255, 0.28);
+    opacity: 1;
+}
+
+.notch-island.notch-light .notch-timer-caption,
+.notch-island.notch-light .notch-shelf-detail,
+.notch-island.notch-light .notch-shelf-drop-label,
+.notch-island.notch-light .notch-shelf-drop-icon {
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-timer-track {
+    background-color: #e5e5ea;
+}
+
+.notch-island.notch-light .notch-timer .notch-custom-tab {
+    background-color: #e5e5ea;
+    color: #6e6e73;
+}
+
+.notch-island.notch-light .notch-timer .notch-custom-tab:hover {
+    background-color: #d1d1d6;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-timer .notch-custom-tab:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-timer .notch-cc-mode {
+    background-color: #e5e5ea;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-timer .notch-cc-mode:hover {
+    background-color: #d1d1d6;
+}
+
+.notch-island.notch-light .notch-timer .notch-cc-mode:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-text-button:insensitive,
+.notch-island.notch-light .notch-timer .notch-cc-mode:insensitive,
+.notch-island.notch-light .notch-timer .notch-custom-tab:insensitive {
+    color: #aeaeb2;
+}
+
+.notch-island.notch-light .notch-timer .notch-cc-mode:checked:insensitive {
+    color: #ffffff;
+}
+
+.notch-island.notch-light .notch-shelf .notch-clip-row {
+    background-color: #f2f2f7;
+}
+
+.notch-island.notch-light .notch-shelf .notch-clip-copy {
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-shelf .notch-clip-copy:hover,
+.notch-island.notch-light .notch-shelf .notch-clip-action:hover {
+    background-color: #e5e5ea;
+    color: #000000;
+}
+
+.notch-island.notch-light .notch-shelf-drop {
+    border-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+.notch-island.notch-light .notch-shelf-drop:drop {
+    border-color: #0a84ff;
+}
