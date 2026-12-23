@@ -695,6 +695,12 @@ const NotchIsland = GObject.registerClass({
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
+        // Make the date label clickable to open the default GNOME Calendar menu
+        this._dateLabel.reactive = true;
+        this._dateLabel.connect('button-press-event', () => {
+            Main.panel.statusArea.dateMenu.menu.toggle();
+            return Clutter.EVENT_STOP;
+        });
         // Clicking the time in the media card or the settings leads back to the notch home.
         this._homeButton = new St.Button({
             style_class: 'notch-home-button',
