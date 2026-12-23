@@ -1,6 +1,6 @@
-/* No shadow: the notch clips to its rectangle, so a shadow only showed as dark patches in the rounded corners. */
+/* Notch default: dark translucent (no longer pure black) to blend nicely with any desktop */
 .notch-island {
-    background-color: #000000;
+    background-color: rgba(20, 20, 20, 0.92);
     color: #ffffff;
     border-radius: 0 0 14px 14px;
 }
