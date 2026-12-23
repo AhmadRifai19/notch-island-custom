@@ -861,7 +861,9 @@ export const MediaView = GObject.registerClass({
             return;
         const showsLine = this._lyrics !== null && this._isLyricsShown;
         if (!showsLine) {
-            this.emit('lyric-changed', '');
+            if (this._lyricIndex !== null || this._lyricIndex !== undefined || this._lyricIndex === 0)
+                this.emit('lyric-changed', '');
+            this._lyricIndex = null;
             return;
         }
         const position = this._estimatedPosition() + LYRIC_LEAD_MICROSECONDS;
