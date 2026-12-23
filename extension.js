@@ -758,7 +758,7 @@ const NotchIsland = GObject.registerClass({
             visible: false,
         });
         // Header: title + Clear button
-        const notesHeader = new St.BoxLayout({style_class: 'notch-notes-header', spacing: 4});
+        const notesHeader = new St.BoxLayout({style_class: 'notch-notes-header'});
         const notesTitle = new St.Label({style_class: 'notch-section-title', text: 'NOTES'});
         notesHeader.add_child(notesTitle);
         this._clearNotesButton = new St.Button({
@@ -773,7 +773,7 @@ const NotchIsland = GObject.registerClass({
         this._notesBox = new St.BoxLayout({style_class: 'notch-notes-list', vertical: true, y_expand: true, x_expand: true});
         this._notesCard.add_child(this._notesBox);
         // Input row: note draft + placeholder text + Add button
-        const notesInputRow = new St.BoxLayout({style_class: 'notch-notes-input-row', spacing: 4, y_align: Clutter.ActorAlign.CENTER, y_expand: true});
+        const notesInputRow = new St.BoxLayout({style_class: 'notch-notes-input-row', y_align: Clutter.ActorAlign.CENTER, y_expand: true});
         this._noteInputPlaceholder = new St.Label({
             style_class: 'notch-note-input-placeholder',
             text: 'Tap • type • Enter',
