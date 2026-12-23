@@ -1,4 +1,5 @@
 import Clutter from 'gi://Clutter';
+import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
@@ -19,6 +20,7 @@ import {AccentStyle, CustomiseView} from './customise.js';
 import {BatteryWatch, BluetoothWatch} from './devices.js';
 import {MediaView} from './mediaPlayer.js';
 import {NotificationFeed} from './notifications.js';
+import {QuickNote} from './quickNote.js';
 import {NotchSettings, PANEL_WIDTHS, PILL_WIDTHS} from './settings.js';
 import {FileShelf, readDraggedUris} from './shelf.js';
 import {ClaudeStatus, SystemStats, fetchCliUsage, findCliPath} from './sources.js';
@@ -747,6 +749,90 @@ const NotchIsland = GObject.registerClass({
         statsCard.add_child(this._networkLabel);
 
         side.add_child(statsCard);
+
+        // Quick Notes card
+        this._notesCard = new St.BoxLayout({
+            style_class: 'notch-notes-card',
+            vertical: true,
+            x_expand: true,
+            visible: false,
+        });
+        // Header: title + Clear button
+        const notesHeader = new St.BoxLayout({style_class: 'notch-notes-header', spacing: 4});
+        const notesTitle = new St.Label({style_class: 'notch-section-title', text: 'NOTES'});
+        notesHeader.add_child(notesTitle);
+        this._clearNotesButton = new St.Button({
+            style_class: 'notch-text-button',
+            label: 'Clear',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._clearNotesButton.connect('clicked', () => this._noteStore.clear(), this);
+        notesHeader.add_child(this._clearNotesButton);
+        this._notesCard.add_child(notesHeader);
+        // Notes list placeholder
+        this._notesBox = new St.BoxLayout({style_class: 'notch-notes-list', vertical: true, y_expand: true, x_expand: true});
+        this._notesCard.add_child(this._notesBox);
+        // Input row: note draft + placeholder text + Add button
+        const notesInputRow = new St.BoxLayout({style_class: 'notch-notes-input-row', spacing: 4, y_align: Clutter.ActorAlign.CENTER, y_expand: true});
+        this._noteInputPlaceholder = new St.Label({
+            style_class: 'notch-note-input-placeholder',
+            text: 'Tap • type • Enter',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._noteInput = new St.Widget({
+            style_class: 'notch-note-input',
+            x_expand: true,
+            y_expand: true,
+            can_focus: true,
+        });
+        const inputText = new St.Label({
+            style_class: 'notch-note-input-text',
+            x_expand: true,
+            x_align: Clutter.ActorAlign.START,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._noteInput.add_child(inputText);
+        this._noteDraftText = '';
+        this._noteInputTextLabel = inputText;
+        this._noteInput.reactive = true;
+        this._noteInput.can_focus = true;
+        this._noteInput.connect('button-press-event', () => {
+            global.stage.set_key_focus(this._noteInput);
+            return Clutter.EVENT_STOP;
+        });
+        this._noteInput.connect('key-press-event', (_actor, event) => {
+            const symbol = event.get_key_symbol();
+            if (symbol === Clutter.KEY_BackSpace) {
+                if (this._noteDraftText.length > 0) {
+                    this._noteDraftText = this._noteDraftText.slice(0, -1);
+                    this._updateNoteInputDisplay();
+                }
+                return Clutter.EVENT_STOP;
+            }
+            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
+                this._commitNoteDraft();
+                return Clutter.EVENT_STOP;
+            }
+            const unicode = event.get_key_unicode();
+            if (unicode && unicode.length > 0 && unicode.charCodeAt(0) >= 32) {
+                this._noteDraftText += unicode;
+                this._updateNoteInputDisplay();
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+        notesInputRow.add_child(this._noteInputPlaceholder);
+        notesInputRow.add_child(this._noteInput);
+        const addNoteButton = new St.Button({
+            style_class: 'notch-text-button',
+            label: 'Add',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        addNoteButton.connect('clicked', () => this._commitNoteDraft(), this);
+        notesInputRow.add_child(addNoteButton);
+        this._notesCard.add_child(notesInputRow);
+        side.add_child(this._notesCard);
+
         this._devicesBox = new St.BoxLayout({style_class: 'notch-devices', vertical: true, visible: false});
         side.add_child(this._devicesBox);
         this._transfersSeparator = new St.Widget({style_class: 'notch-separator', x_expand: true, visible: false});
@@ -901,6 +987,52 @@ const NotchIsland = GObject.registerClass({
         this._shelfButton.visible = this._shelf.count > 0 || this._shelfButton.checked;
     }
 
+    _updateNoteInputDisplay() {
+        if (this._noteInputTextLabel) {
+            this._noteInputTextLabel.text = this._noteDraftText;
+        }
+        if (this._noteInputPlaceholder) {
+            this._noteInputPlaceholder.visible = this._noteDraftText.length === 0;
+        }
+    }
+
+    _commitNoteDraft() {
+        if (this._noteDraftText && this._noteDraftText.trim().length > 0) {
+            this._noteStore.add(this._noteDraftText);
+            this._noteDraftText = '';
+            this._updateNoteInputDisplay();
+            this._syncNotes();
+        }
+    }
+
+    _syncNotes() {
+        this._notesBox.destroy_all_children();
+        const notes = this._noteStore.notes;
+        if (notes.length === 0) {
+            this._notesBox.add_child(new St.Label({
+                style_class: 'notch-empty',
+                text: 'No notes yet',
+            }));
+            return;
+        }
+        for (let i = 0; i < notes.length; i++) {
+            const note = notes[i];
+            const row = new St.BoxLayout({style_class: 'notch-note-row', x_expand: true});
+            const timeLabel = new St.Label({text: note.created, style_class: 'notch-note-time'});
+            const textLabel = new St.Label({text: note.text, style_class: 'notch-note-text', x_expand: true});
+            const deleteBtn = new St.Button({
+                style_class: 'notch-note-delete',
+                label: '×',
+                y_align: Clutter.ActorAlign.CENTER,
+            });
+            deleteBtn.connect('clicked', () => this._noteStore.remove(i), this);
+            row.add_child(timeLabel);
+            row.add_child(textLabel);
+            row.add_child(deleteBtn);
+            this._notesBox.add_child(row);
+        }
+    }
+
     // The music, timer, shelf and gear buttons swap the calendar, stats and notifications for their own screen
     // until they are clicked again.
     _syncView() {
@@ -916,7 +1048,8 @@ const NotchIsland = GObject.registerClass({
         this._mediaView.backdrop.visible = isMediaOnScreen;
         this._mediaView.particles.visible = isMediaOnScreen;
         this._mediaView.setActive(isMediaOnScreen);
-        this._syncPanelStyle();
+        this._syncNotes();
+    this._syncPanelStyle();
     }
 
     // Header icons with a dropdown share one menu manager, and every popup lines up with the header's right edge.
@@ -1187,8 +1320,14 @@ const NotchIsland = GObject.registerClass({
                 this._updateStats();
                 return GLib.SOURCE_CONTINUE;
             });
+            // Re-enable note input focus
+            if (this._noteInput && !this._noteInput.has_focus) {
+                global.stage.set_key_focus(this._noteInput);
+            }
         } else {
             this._clearTimeout('_statsTimeoutId');
+            // Remove key focus from note input when not in expanded mode
+            if (this._noteInput) global.stage.set_key_focus(null);
         }
         this._syncView();
         this._resize();
@@ -1322,6 +1461,7 @@ export default class NotchIslandExtension extends Extension {
 
         this._lastBattery = null;
         this._batteryWatch = new BatteryWatch(reading => this._onBatteryChanged(reading));
+        this._noteStore = new QuickNote();
         this._bluetoothWatch = new BluetoothWatch({
             onChanged: () => this._notch.setBluetoothDevices(this._bluetoothWatch?.connectedDevices ?? []),
             onConnected: device => this._onBluetoothConnected(device),
